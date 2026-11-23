@@ -78,8 +78,42 @@ int main(){
             entro = mem.asignar(nuevo.id, nuevo.tamanio, nuevo.cuanto);
         }
 
-    
-    }while(salir == false);
+        if (entro)
+        {
+            out << "Entra Proceso " << nuevo.aTexto() << "\n";
+            rr.agregar(nuevo);
+            out << mem.aTexto() << "\n";
+            est.admitidos++;
+        }
+        else
+        {
+            Turno t = rr.atender();
+            out << "Atendiendo proceso " << t.antes.aTexto() << "\n";
+            mem.actualizarcuanto(t.antes.id, t.consumido);  
+            mostrarEstado(out, mem, rr, &t.despues);
+            string lista = rr.listaTexto();
+            out << "Lista RR " << (lista.empty() ? "(vacia)" : lista) << "\n";
+
+            if (t.termino)
+            {
+                out << "Eliminando proceso " << t.despues.aTexto() << "\n";
+                mem.liberar(t.despues.id);
+                out << mem.aTexto() << "\n";
+
+                int antes = mem.cantidadHuecos();
+                mem.condensar();
+                if (mem.cantidadHuecos() < antes)
+                {
+                    out << "Condensando huecos\n" << mem.aTexto() << "\n";
+                }
+                est.terminados++;
+            }
+            else
+            {
+                out << mem.aTexto() << "\n"; 
+            }
+        }
+    }
 
     // 2. Se atiende Round Robin
     if (rr.vacia())
