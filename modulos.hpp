@@ -138,7 +138,7 @@
 
                 for(const Bloque& b : bloques)
                 {
-                    ss << "[" << b.ID << "," << b.tamanio << "," <<  b.cuanto << "]"; // CORREGIDO: sin espacios, como pide el PDF
+                    ss << "[" << b.ID << "," << b.tamanio << "," <<  b.cuanto << "]"; 
                 }
                 return ss.str();
             }
@@ -206,7 +206,7 @@
         }
 
     public:
-        GeneradorProcesos(int tamMaximo, int cuantoMaximo, int tamMinimo = 32,
+        GeneradorProcesos(int tamMaximo, int cuantoMaximo, int tamMinimo = 1,
             unsigned semilla = random_device{}()) : tamMin(tamMinimo), tamMax(tamMaximo), cuantoMax(cuantoMaximo),
             proximoId(1), motor(semilla)
             {
