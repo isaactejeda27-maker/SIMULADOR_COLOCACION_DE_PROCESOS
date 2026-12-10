@@ -66,7 +66,7 @@
 
         public:
 
-            Memoria(int tamTotalKB, Metodo metodo, int minSplit) : tam(tamTotalKB), tipo(metodo), min(minSplit)
+            Memoria(int tamTotalKB, Metodo metodo, int minSplit = 0) : tam(tamTotalKB), tipo(metodo), min(minSplit)
             {
                 bloques.push_back(Bloque{0, tamTotalKB, 0});
             }
