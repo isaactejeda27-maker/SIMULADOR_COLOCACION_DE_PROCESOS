@@ -166,7 +166,7 @@ class Memoria{
 
             for(const Bloque& b : bloques)
             {
-                ss << "[" << b.ID << "," << b.tamanio << "," <<  b.cuanto << "]"; // CORREGIDO: sin espacios, como pide el PDF
+                ss << "[" << b.ID << "," << b.tamanio << "," <<  b.cuanto << "]";
             }
             return ss.str();
         }
